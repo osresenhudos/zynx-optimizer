@@ -120,7 +120,7 @@
 ## 08:45 — O que a gente NÃO afirma (Slide 13)
 
 **Fala:**
-"Também vou falar o que **não** digo. Não falo que é vírus, não falo que é golpe e não cito nome de pessoa física — a análise não provou isso. Não mostro e-mail, usuário, ID de Discord ou AnyDesk que apareceu no material. Não executo o EXE alheio no vídeo, porque ele pede administrador e não tem assinatura. E não prometo FPS nem número que eu não medi. Crítica ao produto, nunca à pessoa."
+"Regra número um: não falo 'vírus', não falo 'golpe', não falo 'ladrão' e não cito nome de pessoa física. Uso 'o produto', 'o binário', 'o site'. Segundo: escondo e-mail, usuário, ID de Discord e AnyDesk que aparecem no PDF — não precisa mostrar nada disso. Terceiro: não executo o EXE dele no vídeo, porque ele pede administrador e não tem assinatura; mostro só print e metadados, como o PDF fez. Quarto: se mostrar print, falo 'captura do site X em 18/12/2026' e não uso logo ou arte dele como se fossem meus. Quinto: não prometo FPS nem número que eu não medi. Crítica ao produto, nunca à pessoa."
 
 **Cena:** slide com os quatro cartões; corte rápido para o README do Zynx na parte dos limites honestos.
 
