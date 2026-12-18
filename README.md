@@ -37,7 +37,10 @@ Assets oficiais do canal/Discord em `assets/`:
 | `banner-youtube-2560x1440.png` | banner do canal (texto centralizado na área segura) |
 | `discord-icon-1024.png` | ícone do servidor Discord |
 | `discord-banner-960x540.png` | banner do servidor Discord |
-| `generate-assets.ps1` | regenera os PNGs — rode com `powershell -ExecutionPolicy Bypass -File` |
+| `banner-youtube-laranja-2560x1440.png` | versão laranja do banner, combinando com a PFP atual do canal |
+| `discord-banner-laranja-960x540.png` | versão laranja do banner do Discord |
+| `generate-assets.ps1` | regenera os PNGs lilás/ciano — rode com `powershell -ExecutionPolicy Bypass -File` |
+| `generate-orange-banners.ps1` | regenera os banners laranja |
 
 ## Recursos
 
