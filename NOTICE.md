@@ -13,7 +13,8 @@ Em **18/12/2026**, ZynxOptimizer modificou este código:
 - versão elevada para `1.1.0`;
 - criação dos assets visuais em `assets/` (`generate-assets.ps1` e os 4 PNGs);
 - atualização do `README.md` e preenchimento dos dados de autoria/repositório;
-- correção do logo ASCII na v1.1.1 (a arte anterior soletrava `YUNX` por engano).
+- correção do logo ASCII na v1.1.1 (a arte anterior soletrava `YUNX` por engano);
+- ajuste final na v1.1.2: traço do `Z` fechado com bloco cheio, sem pedaço faltando.
 
 **A lógica dos ajustes de sistema não foi alterada.** A modificação é sinalizada
 também no cabeçalho de `ZynxOptimizer.ps1`, conforme exige a licença.

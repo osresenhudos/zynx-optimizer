@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zynx Optimizer — Parte 2</title>
+<style>
+  :root{
+    --bg:#0B0F1A; --panel:#111827; --line:#334155;
+    --brand:#A78BFA; --accent:#22D3EE; --ok:#34D399;
+    --warn:#FBBF24; --err:#F87171; --text:#E2E8F0; --muted:#94A3B8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #deck{width:100%;height:100%;position:relative}
+  .slide{
+    display:none;position:absolute;inset:0;padding:6vh 7vw;
+    background:radial-gradient(circle at 85% 10%,rgba(167,139,250,.12),transparent 42%),
+               radial-gradient(circle at 10% 90%,rgba(34,211,238,.10),transparent 45%),var(--bg);
+    flex-direction:column;justify-content:center;gap:2.4vh;
+  }
+  .slide.active{display:flex}
+  .kicker{color:var(--accent);font:700 1.05rem/1.2 Consolas,monospace;letter-spacing:.22em;text-transform:uppercase}
+  h1{font-size:clamp(2.6rem,7vw,6.4rem);margin:0;line-height:.98;
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:clamp(1.8rem,4.2vw,3.6rem);margin:0;line-height:1.08}
+  h3{font-size:clamp(1rem,1.7vw,1.4rem);margin:0;color:var(--brand)}
+  p{font-size:clamp(1rem,1.9vw,1.55rem);line-height:1.5;margin:0;color:var(--text)}
+  .muted,p small,.note{color:var(--muted);font-size:clamp(.85rem,1.3vw,1.05rem)}
+  .lead{font-size:clamp(1.15rem,2.3vw,1.9rem);max-width:58ch;color:var(--text)}
+  .grid{display:grid;gap:1.4rem}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:linear-gradient(160deg,rgba(167,139,250,.09),rgba(34,211,238,.04));
+    border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+  .card b{display:block;color:var(--accent);font-size:1.05rem;margin-bottom:.35rem}
+  .big{font-size:clamp(2rem,5vw,4.2rem);font-weight:800;line-height:1}
+  .brand{color:var(--brand)} .accent{color:var(--accent)} .ok{color:var(--ok)}
+  .warn{color:var(--warn)} .err{color:var(--err)}
+  code{font-family:Consolas,monospace;background:#0f172a;border:1px solid var(--line);
+    border-radius:6px;padding:.1em .4em;color:var(--accent);font-size:.9em}
+  .logo{font-family:Consolas,"Courier New",monospace;font-weight:700;white-space:pre;
+    font-size:clamp(.45rem,1.35vw,1.05rem);line-height:1.05;
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  ul{margin:.2rem 0;padding-left:1.2rem;font-size:clamp(.95rem,1.7vw,1.35rem);line-height:1.6}
+  li{margin:.35rem 0} li::marker{color:var(--brand)}
+  table{width:100%;border-collapse:collapse;font-size:clamp(.8rem,1.45vw,1.15rem)}
+  th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font:700 .8rem Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+  td:first-child{color:var(--muted)}
+  .cta{border-left:4px solid var(--brand);padding:.7rem 1.2rem;background:rgba(167,139,250,.08)}
+  .assets{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+  .assets img{width:min(30vw,320px);border:1px solid var(--line);border-radius:10px}
+  #nav{position:fixed;bottom:2.2vh;right:3vw;display:flex;gap:.6rem;z-index:10}
+  #nav button{background:#111827;border:1px solid var(--line);color:var(--text);
+    border-radius:9px;padding:.55rem .9rem;font-size:1rem;cursor:pointer}
+  #nav button:hover{border-color:var(--accent)}
+  #count{position:fixed;bottom:2.6vh;left:3vw;color:var(--muted);
+    font:.85rem Consolas,monospace;z-index:10}
+  @media print{
+    body{display:block;overflow:visible;height:auto}
+    #deck{height:auto} .slide{display:flex !important;position:relative;
+      height:100vh;page-break-after:always;break-after:page}
+    #nav,#count{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <section class="slide active">
+    <div class="kicker">Parte 2 · A resposta gratuita</div>
+    <pre class="logo">███████╗██╗   ██╗███╗   ██╗██╗  ██╗
+    ██╔╝╚██╗ ██╔╝████╗  ██║╚██╗██╔╝
+   ██╔╝  ╚████╔╝ ██╔██╗ ██║ ╚███╔╝
+  ██╔╝    ╚██╔╝  ██║╚██╗██║ ██╔██╗
+ ██╔╝      ██║   ██║ ╚████║██╔╝ ██╗
+██╔╝       ██║   ██║  ╚██║██╔╝ ██║
+███████╝   ██║   ╚═╝   ╚═╝╚═╝  ╚═╝</pre>
+    <h1>Otimizador<br>de Windows</h1>
+    <p class="lead">Gratuito. Código aberto. Sem login. Sem telemetria.<br>
+      <span class="muted">github.com/ZynxOptimizer/zynx-optimizer</span></p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Recap da Parte 1</div>
+    <h2>O que a análise encontrou</h2>
+    <div class="grid g2">
+      <div class="card"><b>Hash idêntico</b>O binário baixado é o mesmo examinado: SHA-256 confere.</div>
+      <div class="card"><b>Sem assinatura</b>.NET, identidade interna inconsistente: <code>BetaInfo.exe</code> / <code>OsukTune-1.21.exe</code>.</div>
+      <div class="card"><b>R$ 36,90</b>11 categorias Pro; "60% off" de R$ 92,25 na API.</div>
+      <div class="card"><b>FPS "ilustrativo"</b>O próprio site marca os ganhos como exemplo e simulação.</div>
+    </div>
+    <p class="note">A análise não provou malware. A conclusão foi: produto que eu não considero confiável.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Pergunta central</div>
+    <h2>Se é nativo do Windows,<br>por que pagar?</h2>
+    <p class="lead">O código mexe em registro, WMI, DNS, serviços e chama <code>winget</code> e <code>ipconfig /flushdns</code>.</p>
+    <div class="cta"><p>A diferença não é a técnica. É preço, transparência e confiança.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Apresentando</div>
+    <h2><span class="brand">Zynx</span> <span class="accent">Optimizer</span> <span class="muted">v1.1.1</span></h2>
+    <div class="grid g4">
+      <div class="card"><b>R$ 0</b>Sempre gratuito</div>
+      <div class="card"><b>AGPLv3</b>Código integral aberto</div>
+      <div class="card"><b>Offline</b>Só DNS/ping/winget quando você pede</div>
+      <div class="card"><b>Sem login</b>Sem conta, sem telemetria</div>
+    </div>
+    <p class="lead">Um único arquivo <code>ZynxOptimizer.ps1</code>: abra no Bloco de Notas e leia tudo que ele faz.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Prova, não promessa</div>
+    <h2>Código publicado, inclusive os erros</h2>
+    <ul>
+      <li>Repositório público com histórico de commits</li>
+      <li><code>LICENSE</code> com a AGPL-3.0 integral</li>
+      <li><code>NOTICE.md</code>: data, autoria e o que foi modificado</li>
+      <li>Bug do logo corrigido na v1.1.1 e registado: <code>5ad8c80</code></li>
+    </ul>
+    <p class="muted">Se eu erro, o histórico mostra. Isso é código aberto de verdade.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">O que tem dentro</div>
+    <h2>15 entradas, três blocos</h2>
+    <div class="grid g3">
+      <div class="card"><b>Principal</b>Diagnóstico com alertas · otimização rápida · pacotes · 28 ajustes com ganho e risco · perfis por jogo</div>
+      <div class="card"><b>Sistema</b>Rede e DNS reversível · RAM · serviços · inicialização · limpeza · debloat · drivers · manutenção</div>
+      <div class="card"><b>Info</b>Maiores ganhos · como medir FPS · Simular · Desfazer · licença · sair</div>
+    </div>
+    <p class="note">Nenhum ajuste é executado enquanto você não escolhe. O menu só mostra.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Segurança de uso</div>
+    <h2>Simular e Desfazer</h2>
+    <div class="grid g2">
+      <div class="card"><b class="accent">S · Simular</b>Mostra o que mudaria sem alterar absolutamente nada.</div>
+      <div class="card"><b class="ok">D · Desfazer</b>Guarda o valor original de registro, serviços, tarefas, DNS e plano de energia antes de mudar.</div>
+    </div>
+    <p class="lead">Limpeza e apps removidos não voltam sozinhos. Está escrito no README — sem letra miúda.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Comparação justa</div>
+    <h2>Documentado contra documentado</h2>
+    <table>
+      <tr><th></th><th>OsukTune (PDF)</th><th>Zynx</th></tr>
+      <tr><td>Preço</td><td>R$ 36,90</td><td class="ok">Gratuito</td></tr>
+      <tr><td>Código</td><td>Fechado</td><td class="ok">AGPLv3 aberto</td></tr>
+      <tr><td>Assinatura do binário</td><td class="warn">Ausente</td><td>Script legível; Windows avisa que não é assinado</td></tr>
+      <tr><td>Login para ativar</td><td class="warn">Google / Discord</td><td class="ok">Nenhum</td></tr>
+      <tr><td>Ganhos de FPS</td><td class="warn">Marcados como simulação</td><td class="ok">Não prometemos FPS</td></tr>
+    </table>
+    <p class="note">Comparação de fatos documentados — não é acusação de malware.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Limites honestos</div>
+    <h2>O que a gente NÃO faz</h2>
+    <ul>
+      <li>Não desliga antivírus nem mitigação de CPU</li>
+      <li>Não "limpa registro"</li>
+      <li>Não mexe em Nagle nem no mito dos 20% de banda</li>
+      <li>Não desativa serviço essencial sem aviso</li>
+      <li>Não promete FPS: o ganho depende do PC — meça antes e depois</li>
+    </ul>
+    <p class="muted">Se um programa promete milagre, desconfie — inclusive do meu.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Identidade do canal</div>
+    <h2>Marca própria, sem terceiros</h2>
+    <div class="assets">
+      <img src="../assets/avatar-800.png" alt="Avatar Zynx">
+      <img src="../assets/banner-youtube-2560x1440.png" alt="Banner do canal">
+    </div>
+    <p class="muted">Avatar 800×800 · banner 2560×1440 · ícone e banner Discord em <code>assets/</code>. Gerados localmente com GDI+; nenhuma imagem ou fonte de terceiro redistribuída.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Como testar</div>
+    <h2>Três passos, sem surpresa</h2>
+    <div class="grid g3">
+      <div class="card"><b>1 · Baixe</b><code>github.com/ZynxOptimizer/zynx-optimizer</code> → zip da Release/final</div>
+      <div class="card"><b>2 · Extraia e rode</b><code>Iniciar.bat</code> → aceitar administrador</div>
+      <div class="card"><b>3 · Comece seguro</b>Opção 1 (informações) e <code>S</code> para simular</div>
+    </div>
+    <p class="lead">SmartScreen pode avisar: o script não é assinado. Por isso o código é aberto — confira antes de rodar.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Transparência</div>
+    <h2>Como esta análise foi feita</h2>
+    <ul>
+      <li>Hash SHA-256 do download confere com o arquivo examinado</li>
+      <li>Capturas dos sites e do binário, com data da análise</li>
+      <li>Metadados e strings lidos sem executar o EXE de terceiro</li>
+      <li>Nenhum número inventado: fonte primária é o site e o binário</li>
+      <li>Projeto independente, sem afiliação ou parceria com a marca analisada</li>
+    </ul>
+    <p class="note">Análise de produto e opinião — não acusação de crime.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Cuidado com o que se diz</div>
+    <h2>O que a gente NÃO afirma</h2>
+    <div class="grid g2">
+      <div class="card"><b class="err">Não dizemos</b>"É vírus", "é golpe" ou nome de pessoa física. A análise não provou isso.</div>
+      <div class="card"><b class="warn">Não mostramos</b>Dados pessoais: e-mails, usuários, IDs de Discord ou AnyDesk do material analisado.</div>
+      <div class="card"><b class="warn">Não executamos</b>O EXE alheio no vídeo: ele pede administrador e não tem assinatura digital.</div>
+      <div class="card"><b class="ok">Não prometemos</b>FPS, número testado sem medição nem "milagre de um clique".</div>
+    </div>
+    <p class="muted">Crítica ao produto, nunca à pessoa. Fatos documentados, opinião assumida.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Se houver reclamação</div>
+    <h2>Evidência, não briga</h2>
+    <p class="lead">Hash, capturas datadas, resposta da API e o texto dos sites. Se algo estiver errado, a gente corrige com fonte — sem apagar o vídeo e sem atacar ninguém.</p>
+    <div class="cta"><p>Conteúdo de análise e opinião. Boa prática de gravação, não consultoria jurídica.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Fechamento</div>
+    <h2>Mesmas operações.<br>Outra transparência.</h2>
+    <p class="lead">Não estou dizendo que o outro é vírus — a análise não provou isso. Estou dizendo que dá pra fazer de graça, com código aberto e sem pedir login.</p>
+    <div class="cta"><p>Testou? Comenta qual ajuste mudou algo no seu PC. Star no repo, compartilha o vídeo.</p></div>
+    <p class="accent">Parte 3 — FPS antes e depois, medido com CaptFrame/PresentMon. Sem número simulado.</p>
+  </section>
+
+</div>
+<div id="count"></div>
+<div id="nav">
+  <button id="prev" aria-label="Anterior">←</button>
+  <button id="next" aria-label="Próximo">→</button>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  const count = document.getElementById('count');
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s,k)=>s.classList.toggle('active', k===i));
+    count.textContent = String(i+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+  }
+  document.getElementById('prev').onclick = ()=>show(i-1);
+  document.getElementById('next').onclick = ()=>show(i+1);
+  addEventListener('keydown', e=>{
+    if(['ArrowRight','Space','PageDown','Enter'].includes(e.key)){ e.preventDefault(); show(i+1); }
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); show(i-1); }
+    if(e.key==='Home') show(0);
+    if(e.key==='End') show(slides.length-1);
+  });
+  show(0);
+</script>
+</body>
+</html>
