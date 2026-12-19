@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zynx Optimizer — otimizador gratuito e open source para Windows</title>
+<meta name="description" content="Otimizador gratuito e open source para Windows 10/11: CLI em PowerShell e interface gráfica em C#. Sem telemetria, com backup e desfazer.">
+<meta property="og:title" content="Zynx Optimizer">
+<meta property="og:description" content="Otimizador gratuito e open source para Windows 10/11. Sem telemetria, com backup e desfazer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/avatar-800.png">
+<style>
+  :root{
+    --brand:#A78BFA; --accent:#22D3EE; --ok:#34D399; --warn:#FBBF24;
+    --text:#E2E8F0; --muted:#94A3B8; --dim:#475569; --line:#334155;
+    --bg:#0B1020; --panel:#111827; --panel2:#0F172A;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 600px at 80% -10%,#1e1b4b 0%,transparent 60%),radial-gradient(900px 500px at -10% 10%,#0e7490 0%,transparent 45%),var(--bg);color:var(--text);font:17px/1.65 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,16,32,.78);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  header img{width:34px;height:34px;border-radius:8px}
+  header strong{font-size:18px;letter-spacing:.2px}
+  header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  header nav a{color:var(--muted)}
+  header nav a:hover{color:var(--text)}
+  .hero{padding:72px 0 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .badge{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--brand);background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);padding:5px 10px;border-radius:999px}
+  .badge.cy{color:var(--accent);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}
+  h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:20px;color:var(--muted);max-width:600px;margin:0 0 28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px}
+  .btn.primary{background:linear-gradient(90deg,var(--brand),var(--accent));color:#0B1020}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.08)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{text-decoration:none;border-color:var(--brand)}
+  .hero img.avatar{width:100%;max-width:260px;border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(167,139,250,.18);justify-self:center}
+  section{padding:44px 0}
+  h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:linear-gradient(180deg,rgba(17,24,39,.9),rgba(15,23,42,.9));border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px;color:var(--brand)}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .icon{font-size:22px;margin-bottom:10px;display:block}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  ul.checks{list-style:none;padding:0;margin:0}
+  ul.checks li{padding-left:30px;position:relative;margin:10px 0;color:var(--muted)}
+  ul.checks li::before{content:"✔";position:absolute;left:0;color:var(--ok);font-weight:700}
+  ul.checks li strong{color:var(--text)}
+  pre{background:#0A0F1E;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.6}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre code{color:#C7D2FE}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:20px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(90deg,var(--brand),var(--accent));color:#0B1020;font-weight:800;font-size:14px}
+  .step h3{margin:10px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:44px}
+    .hero img.avatar{max-width:160px;order:-1}
+    .grid,.steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    header nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="assets/avatar-800.png" alt="Logo do Zynx Optimizer">
+    <strong>Zynx Optimizer</strong>
+    <nav>
+      <a href="#recursos">Recursos</a>
+      <a href="#transparencia">Transparência</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#instalar">Instalar</a>
+      <a href="https://github.com/osresenhudos/zynx-optimizer">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="badges">
+        <span class="badge">AGPL-3.0</span>
+        <span class="badge cy">Windows 10 / 11</span>
+        <span class="badge">PowerShell + C#</span>
+        <span class="badge cy">Grátis</span>
+      </div>
+      <h1>Seu Windows<br><span class="grad">ajustado de verdade.</span></h1>
+      <p class="lead">Otimizador <strong>gratuito, aberto e transparente</strong> para Windows 10/11. Sem login, sem telemetria e sem promessa mágica de FPS: cada ajuste mostra o que muda, guarda o valor original e pode ser desfeito.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/osresenhudos/zynx-optimizer">Ver no GitHub →</a>
+        <a class="btn ghost" href="#instalar">Como instalar</a>
+      </div>
+    </div>
+    <img class="avatar" src="assets/avatar-800.png" alt="Ícone do Zynx">
+  </div>
+
+  <section id="recursos">
+    <h2>O que ele faz</h2>
+    <p class="sub">Ajustes organizados por área, com nível de risco e ganho esperado descritos em cada item.</p>
+    <div class="grid">
+      <div class="card"><span class="icon">🎮</span><h3>Jogos</h3><p>Game Mode, Game DVR, prioridade multimídia (MMCSS), tela cheia exclusiva, perfis por jogo da Steam.</p></div>
+      <div class="card"><span class="icon">🔒</span><h3>Privacidade</h3><p>Telemetria no mínimo, histórico de atividades, coleta de digitação, voz online, busca web, localização e anúncios.</p></div>
+      <div class="card"><span class="icon">⚙️</span><h3>Serviços</h3><p>Gerencia serviços opcionais com backup do estado original: SysMain, Windows Search, Registro Remoto, WAP Push e outros.</p></div>
+      <div class="card"><span class="icon">🧹</span><h3>Limpeza</h3><p>Temporários, caches, lixeira e cache DNS. Mostra o espaço liberado antes de apagar.</p></div>
+      <div class="card"><span class="icon">🌐</span><h3>Rede e DNS</h3><p>Comparação de servidores DNS, teste de latência e aplicação de DNS em todas as interfaces.</p></div>
+      <div class="card"><span class="icon">🛠️</span><h3>Manutenção</h3><p>Atualizações via winget, relatório do sistema, dicas de medição antes/depois e reversão de tudo.</p></div>
+    </div>
+  </section>
+
+  <section id="transparencia">
+    <h2>Transparência em primeiro lugar</h2>
+    <p class="sub">O código é aberto: dá para ler cada linha antes de rodar.</p>
+    <div class="split">
+      <ul class="checks">
+        <li><strong>Sem login, conta ou telemetria.</strong> Funciona offline; só DNS, ping e winget usam a internet, e só quando você escolhe.</li>
+        <li><strong>Backup e desfazer.</strong> Registro, serviços, tarefas agendadas, DNS e inicialização guardam o valor original.</li>
+        <li><strong>Modo simular.</strong> Mostra o que mudaria sem alterar nada.</li>
+        <li><strong>Sem promessa de FPS.</strong> O ganho depende do PC; o app ensina a medir antes e depois.</li>
+        <li><strong>Uma licença livre.</strong> AGPL-3.0: grátis para usar, estudar, modificar e compartilhar.</li>
+      </ul>
+      <div class="card">
+        <h3>Por que AGPL?</h3>
+        <p>Se alguém melhorar o Zynx e oferecer o resultado (inclusive como serviço na rede), precisa compartilhar o código. O projeto continua aberto para todo mundo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="interfaces">
+    <h2>Duas interfaces, o mesmo motor</h2>
+    <p class="sub">CLI em PowerShell para quem gosta do terminal; GUI em C#/WinForms para quem prefere clicar.</p>
+    <div class="split">
+      <div>
+        <h3 style="color:var(--brand);margin-top:0">Interface gráfica</h3>
+        <p style="color:var(--muted)">Navegação por seções (Dashboard, Limpeza, Tweaks, Privacidade, Desempenho, Serviços, Log), preview antes de aplicar e desfazer por ação.</p>
+        <h3 style="color:var(--brand)">Linha de comando</h3>
+        <p style="color:var(--muted)">Menu no terminal com tema lilás/ciano, modo simular, pacotes por nível de risco e desfazer tudo.</p>
+      </div>
+      <img class="shot" src="assets/zynx-gui.png" alt="Interface gráfica do Zynx Optimizer">
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2>Como usar</h2>
+    <div class="steps">
+      <div class="step"><h3>Baixe o projeto</h3><p>Clone o repositório ou baixe a pasta extraída (não rode de dentro do zip).</p></div>
+      <div class="step"><h3>CLI</h3><p>Dê dois cliques em <code>Iniciar.bat</code> e aceite o pedido de administrador.</p></div>
+      <div class="step"><h3>GUI</h3><p>Compile com o .NET 8 SDK ou use o <code>Zynx.exe</code> autocontido de um release.</p></div>
+    </div>
+    <pre><code># CLI
+git clone https://github.com/osresenhudos/zynx-optimizer
+cd zynx-optimizer
+./Iniciar.bat
+
+# GUI (requer .NET 8 SDK)
+dotnet publish gui/src/Zynx.App/Zynx.App.csproj -c Release -r win-x64 \
+  --self-contained true -p:PublishSingleFile=true -o dist</code></pre>
+    <p style="color:var(--muted);font-size:14px">O Windows pode mostrar aviso do SmartScreen porque os binários não são assinados digitalmente. Por isso o código é aberto: confira antes de rodar.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Zynx Optimizer · AGPL-3.0-or-later · feito para Windows 10/11</span>
+    <span><a href="https://github.com/osresenhudos/zynx-optimizer">GitHub</a> · <a href="https://github.com/osresenhudos/zynx-optimizer/blob/master/LICENSE">Licença</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
