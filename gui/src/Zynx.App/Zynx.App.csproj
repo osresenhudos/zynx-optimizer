@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Zynx</AssemblyName>
+    <RootNamespace>Zynx.App</RootNamespace>
+    <Version>0.3.0</Version>
+    <Product>Zynx Optimizer</Product>
+    <Company>Zynx</Company>
+    <Description>Zynx Optimizer - transparent, reversible Windows tweaks</Description>
+  </PropertyGroup>
+</Project>

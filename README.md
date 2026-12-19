@@ -4,7 +4,9 @@
 
 Otimizador **gratuito, aberto e transparente** para Windows 10/11, escrito em PowerShell.
 
-**Código-fonte:** <https://github.com/ZynxOptimizer/zynx-optimizer>
+**Código-fonte:** <https://github.com/osresenhudos/zynx-optimizer>
+
+Há também uma **interface gráfica** em C#/WinForms na pasta [`gui/`](gui/README.md), com os mesmos ajustes do CLI.
 
 - Sem login, sem conta e sem telemetria. **Funciona offline**: só as opções de DNS, ping e winget usam a internet, e só quando você escolhe.
 - Tudo o que ele faz está escrito em `ZynxOptimizer.ps1`. Abra no Bloco de Notas e leia.
