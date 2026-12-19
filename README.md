@@ -8,6 +8,12 @@ Otimizador **gratuito, aberto e transparente** para Windows 10/11, escrito em Po
 
 Há também uma **interface gráfica** em C#/WinForms na pasta [`gui/`](gui/README.md), com os mesmos ajustes do CLI.
 
+## Nossa posição
+
+Não é sobre um aplicativo específico: é sobre a **categoria**. Otimizadores que prometem FPS mágico, exibem números simulados como se fossem medição, escondem o que alteram ou cobram por ajustes que o Windows já oferece de graça.
+
+O Zynx existe para mostrar que dá para fazer diferente: **aberto, medido, reversível e sem cobrança**. Se um ajuste não traz ganho, nós dizemos isso. Se pode piorar, avisamos. E se pode ser feito de graça com as ferramentas do sistema, ensinamos em vez de vender.
+
 - Sem login, sem conta e sem telemetria. **Funciona offline**: só as opções de DNS, ping e winget usam a internet, e só quando você escolhe.
 - Tudo o que ele faz está escrito em `ZynxOptimizer.ps1`. Abra no Bloco de Notas e leia.
 - Guarda o valor original de tudo que muda (registro, serviços, tarefas agendadas, DNS, inicialização): o **Desfazer** restaura como estava.
